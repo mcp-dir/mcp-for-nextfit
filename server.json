@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/mcp-for-nextfit",
+  "title": "MCP for Next Fit (official API, read only, beta)",
+  "description": "Ask AI agents about your Next Fit gym via the official API: overdue members, contracts, sales, leads",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/mcp-for-nextfit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_nextfit"
+    }
+  ]
+}

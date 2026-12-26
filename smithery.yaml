@@ -1,0 +1,36 @@
+# Smithery configuration for MCP for Next Fit
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_nextfit
+
+name: mcp-for-nextfit
+displayName: "MCP for Next Fit"
+description: >
+  Conecte a sua academia na Next Fit ao Claude, ChatGPT, Cursor ou ao seu agente pela API oficial da Next Fit, com a sua chave de API (recurso contratado à parte dentro da Next Fit). O agente diz quem está inadimplente e quanto, que contratos vencem ou foram cancelados, como foram as vendas e o movimento financeiro, que leads estão em aberto e quem faltou nas aulas. Só leitura. Várias unidades por workspace. CPF, RG e endereço ficam fora das respostas, salvo pedido. Hospedado: uma URL, nada para instalar. Beta.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/mcp-for-nextfit
+repository: https://github.com/mcp-dir/mcp-for-nextfit
+
+tags:
+  - nextfit
+  - next-fit
+  - gym
+  - gym-management
+  - fitness
+  - academia
+  - receivables
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_nextfit
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_nextfit/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
